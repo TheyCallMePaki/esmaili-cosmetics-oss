@@ -1,0 +1,201 @@
+.picture {
+  display: contents;
+}
+
+.image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.brand {
+  margin: 0;
+  color: var(--semantic-text-secondary);
+  font-size: var(--primitive-font-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--primitive-font-base);
+  font-weight: 700;
+  line-height: var(--primitive-leading-tight);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.link {
+  text-decoration: none;
+}
+
+/* The title link stretches over its whole card or row, so each product is one link. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.link:hover {
+  color: var(--semantic-action-primary);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 3px solid var(--semantic-focus);
+  outline-offset: 3px;
+}
+
+.size,
+.purpose {
+  margin: 0;
+  color: var(--semantic-text-muted);
+  font-size: var(--primitive-font-sm);
+}
+
+.price {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--primitive-space-2);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.prior {
+  color: var(--semantic-text-muted);
+  font-size: var(--primitive-font-sm);
+  font-weight: 400;
+}
+
+.stock {
+  margin: 0;
+  font-size: var(--primitive-font-sm);
+  color: var(--semantic-success);
+}
+
+.stock[data-state="low_stock"] {
+  color: var(--semantic-warning);
+}
+
+.stock[data-state="out_of_stock"] {
+  color: var(--semantic-text-muted);
+}
+
+.card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--primitive-space-1);
+  border-radius: var(--component-card-radius);
+}
+
+.imageWell,
+.rowImage {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--component-product-image-bg);
+  border-radius: var(--component-card-radius);
+}
+
+.imageWell {
+  margin-block-end: var(--primitive-space-2);
+}
+
+[data-availability="out_of_stock"] .imageWell img,
+[data-availability="out_of_stock"] .rowImage img {
+  opacity: 0.55;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--primitive-space-6) var(--primitive-space-4);
+  margin: 0;
+  padding: var(--primitive-space-4) 0 0;
+  list-style: none;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--component-hairline);
+}
+
+.list > li {
+  border-block-end: var(--component-hairline);
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--component-product-row-image) minmax(0, 1fr);
+  grid-template-areas:
+    "image product"
+    "image purpose"
+    "image stock"
+    "image price";
+  align-items: start;
+  column-gap: var(--primitive-space-4);
+  row-gap: var(--primitive-space-1);
+  padding-block: var(--primitive-space-4);
+}
+
+.rowImage {
+  grid-area: image;
+}
+
+.rowProduct {
+  grid-area: product;
+  display: grid;
+  gap: var(--primitive-space-1);
+  min-inline-size: 0;
+}
+
+.row .purpose {
+  grid-area: purpose;
+}
+
+.row .stock {
+  grid-area: stock;
+}
+
+.row .price {
+  grid-area: price;
+}
+
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: var(--component-product-row-image) minmax(0, 2fr) minmax(0, 1fr) 7rem 10rem;
+    grid-template-areas: "image product purpose stock price";
+    align-items: center;
+    column-gap: var(--primitive-space-6);
+  }
+
+  .row .price {
+    justify-content: end;
+    text-align: end;
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

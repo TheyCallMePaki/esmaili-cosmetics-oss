@@ -1,0 +1,463 @@
+/* Breadcrumb (S12): separators point left, the direction of RTL travel. */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--primitive-space-1) var(--primitive-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--semantic-text-secondary);
+  font-size: var(--primitive-font-sm);
+}
+
+.breadcrumb li + li::before {
+  content: "‹";
+  margin-inline-end: var(--primitive-space-2);
+  color: var(--semantic-text-muted);
+}
+
+.breadcrumb a {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+}
+
+.breadcrumb [aria-current="page"] {
+  display: inline-flex;
+  min-block-size: 2.75rem;
+  align-items: center;
+  color: var(--semantic-text-primary);
+}
+
+/* Shared control look for links and summaries that act as controls. */
+.control {
+  min-block-size: var(--component-control-height);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--primitive-space-2);
+  padding-inline: var(--primitive-space-3);
+  border: var(--component-control-border);
+  border-radius: var(--primitive-radius-sm);
+  background: var(--semantic-bg-surface);
+  color: var(--semantic-text-primary);
+  font-size: var(--primitive-font-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.control:hover {
+  border-color: var(--semantic-action-primary);
+}
+
+.control[aria-current="true"] {
+  background: var(--component-chip-bg-active);
+  border-color: var(--semantic-action-primary);
+  font-weight: 800;
+}
+
+.control:focus-visible,
+.chip:focus-visible,
+.clearAll:focus-visible,
+.sortList a:focus-visible,
+.pageLink:focus-visible,
+.pageStep:focus-visible,
+.breadcrumb a:focus-visible,
+.primaryLink:focus-visible,
+.quietLink:focus-visible {
+  outline: 3px solid var(--semantic-focus);
+  outline-offset: 2px;
+}
+
+/* Query line (M5). */
+.queryLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--primitive-space-2) var(--primitive-space-3);
+  padding-block: var(--primitive-space-3);
+  border-block-end: var(--component-hairline);
+}
+
+.count {
+  margin: 0;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--primitive-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  min-block-size: var(--component-control-height);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--primitive-space-2);
+  padding-inline: var(--primitive-space-3);
+  border: 1px solid var(--semantic-action-primary);
+  border-radius: var(--primitive-radius-pill);
+  background: var(--component-chip-bg-active);
+  color: var(--semantic-text-primary);
+  font-size: var(--primitive-font-sm);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.clearAll {
+  min-block-size: var(--component-control-height);
+  display: inline-flex;
+  align-items: center;
+  color: var(--semantic-action-primary);
+  font-size: var(--primitive-font-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.endControls {
+  display: flex;
+  align-items: center;
+  gap: var(--primitive-space-2);
+  margin-inline-start: auto;
+}
+
+.viewSwitch {
+  display: inline-flex;
+  gap: var(--primitive-space-1);
+}
+
+/* Sort menu (S11): a native disclosure. */
+.sort {
+  position: relative;
+}
+
+.sort > summary {
+  list-style: none;
+}
+
+.sort > summary::-webkit-details-marker {
+  display: none;
+}
+
+.sort > summary::after {
+  content: "▾";
+  font-size: var(--primitive-font-xs);
+}
+
+.sortList {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + var(--primitive-space-1));
+  z-index: 20;
+  min-inline-size: 12rem;
+  margin: 0;
+  padding: var(--primitive-space-1);
+  list-style: none;
+  background: var(--semantic-bg-surface);
+  border: var(--component-hairline);
+  border-radius: var(--primitive-radius-sm);
+  box-shadow: var(--primitive-shadow-md);
+}
+
+.sortList a {
+  min-block-size: var(--component-control-height);
+  display: flex;
+  align-items: center;
+  padding-inline: var(--primitive-space-3);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sortList a:hover {
+  background: var(--semantic-bg-subtle);
+}
+
+.sortList a[aria-current="true"] {
+  font-weight: 800;
+  color: var(--semantic-action-primary);
+}
+
+.sortList a[aria-current="true"]::before {
+  content: "✓";
+  margin-inline-end: var(--primitive-space-2);
+}
+
+/* Pagination (M6). */
+.pagination {
+  display: grid;
+  justify-items: center;
+  gap: var(--primitive-space-2);
+  padding-block: var(--primitive-space-8);
+}
+
+.pageOf {
+  margin: 0;
+  color: var(--semantic-text-secondary);
+  font-size: var(--primitive-font-sm);
+}
+
+.pageControls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--primitive-space-2);
+}
+
+.pageList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--primitive-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pageLink,
+.pageStep,
+.pageGap {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  display: inline-grid;
+  place-items: center;
+  padding-inline: var(--primitive-space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.pageLink,
+.pageStep {
+  border: var(--component-control-border);
+  border-radius: var(--primitive-radius-sm);
+  text-decoration: none;
+}
+
+.pageLink[aria-current="page"] {
+  background: var(--semantic-action-primary);
+  border-color: var(--semantic-action-primary);
+  color: var(--primitive-white);
+  font-weight: 800;
+}
+
+/* Empty state (M7). */
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--primitive-space-3);
+  padding-block: var(--primitive-space-12);
+}
+
+.empty p {
+  margin: 0;
+  color: var(--semantic-text-secondary);
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: var(--primitive-font-lg);
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--primitive-space-3);
+}
+
+.primaryLink,
+.quietLink {
+  min-block-size: var(--component-button-height);
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--component-button-padding-inline);
+  border-radius: var(--component-button-radius);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.primaryLink {
+  background: var(--component-button-bg);
+  color: var(--component-button-fg);
+}
+
+.quietLink {
+  border: var(--component-control-border);
+  color: var(--semantic-action-primary);
+}
+
+/* Page layout: lab index with a query line. */
+.page {
+  padding-block: var(--primitive-space-4) var(--primitive-space-12);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--primitive-space-2) var(--primitive-space-4);
+  margin-block: var(--primitive-space-2) var(--primitive-space-4);
+}
+
+.head h1 {
+  margin: 0;
+  font-size: var(--primitive-font-xl);
+  line-height: var(--primitive-leading-tight);
+}
+
+.headCount {
+  margin: 0;
+  color: var(--semantic-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin-block: calc(-1 * var(--primitive-space-2)) var(--primitive-space-4);
+  color: var(--semantic-text-secondary);
+  font-size: var(--primitive-font-sm);
+}
+
+.note p {
+  margin: 0;
+}
+
+.layout {
+  display: grid;
+  gap: var(--primitive-space-8);
+}
+
+.filterColumn {
+  display: none;
+}
+
+.results {
+  min-inline-size: 0;
+}
+
+/* Phones and tablets: the query line becomes the sticky chip row (M4). */
+@media (max-width: 63.99rem) {
+  .queryLine {
+    position: sticky;
+    inset-block-start: var(--component-sticky-offset);
+    z-index: 10;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--component-container-gutter));
+    padding-inline: var(--component-container-gutter);
+    background: var(--semantic-bg-page);
+    scrollbar-width: none;
+  }
+
+  .queryLine .count {
+    display: none;
+  }
+
+  .chips {
+    flex-wrap: nowrap;
+  }
+
+  .endControls {
+    margin-inline-start: 0;
+  }
+
+  .sortList {
+    position: fixed;
+    inset-inline: 0;
+    inset-block: auto 0;
+    padding: var(--primitive-space-4);
+    border-radius: var(--primitive-radius-md) var(--primitive-radius-md) 0 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .headCount {
+    display: none;
+  }
+
+  .layout {
+    grid-template-columns: var(--component-filter-column-width) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .filterColumn {
+    display: block;
+  }
+}
+
+/* Directories and search extras. */
+.directory {
+  display: grid;
+  gap: var(--primitive-space-1) var(--primitive-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--component-hairline);
+}
+
+.directory li {
+  border-block-end: var(--component-hairline);
+}
+
+.directory a {
+  min-block-size: 3rem;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.directory a:hover {
+  color: var(--semantic-action-primary);
+}
+
+.directory a:focus-visible,
+.chipLink:focus-visible {
+  outline: 3px solid var(--semantic-focus);
+  outline-offset: 2px;
+}
+
+.directoryCount {
+  margin-inline-start: var(--primitive-space-1);
+  color: var(--semantic-text-muted);
+  font-weight: 400;
+}
+
+@media (min-width: 48rem) {
+  .directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
+  .directory {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.suggestions ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--primitive-space-2);
+  margin: 0 0 var(--primitive-space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.chipLink {
+  min-block-size: var(--component-control-height);
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--primitive-space-3);
+  border: var(--component-control-border);
+  border-radius: var(--primitive-radius-pill);
+  font-size: var(--primitive-font-sm);
+  text-decoration: none;
+}
+
+.searchPageForm {
+  inline-size: min(100%, 36rem);
+}

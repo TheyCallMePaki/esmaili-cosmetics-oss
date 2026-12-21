@@ -1,0 +1,4 @@
+.container {
+  inline-size: min(100% - (2 * var(--component-container-gutter)), var(--component-container-width));
+  margin-inline: auto;
+}

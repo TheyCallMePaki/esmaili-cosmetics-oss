@@ -1,0 +1,84 @@
+.trigger,
+.close {
+  min-block-size: var(--component-control-height);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--primitive-space-2);
+  padding-inline: var(--primitive-space-3);
+  border: var(--component-control-border);
+  border-radius: var(--primitive-radius-sm);
+  background: var(--semantic-bg-surface);
+  color: var(--semantic-text-primary);
+  font: inherit;
+  font-size: var(--primitive-font-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.trigger:focus-visible,
+.close:focus-visible {
+  outline: 3px solid var(--semantic-focus);
+  outline-offset: 3px;
+}
+
+.dialog {
+  position: fixed;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--semantic-bg-surface);
+  color: var(--semantic-text-primary);
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: var(--primitive-overlay);
+}
+
+/* Full-height drawer on the reading-start (right) side. */
+.drawer {
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  inline-size: min(90vw, 24rem);
+  block-size: 100dvh;
+}
+
+/* Bottom sheet for filters and sort; no slide, so reduced motion needs nothing. */
+.sheet {
+  inset-block-start: auto;
+  inset-block-end: 0;
+  inset-inline: 0;
+  inline-size: 100%;
+  max-block-size: 88dvh;
+  border-start-start-radius: var(--primitive-radius-md);
+  border-start-end-radius: var(--primitive-radius-md);
+}
+
+.panel {
+  min-block-size: 100%;
+  padding: var(--primitive-space-6);
+}
+
+.sheet .panel {
+  padding-block-end: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--primitive-space-4);
+  margin-block-end: var(--primitive-space-4);
+}
+
+.title {
+  margin: 0;
+  font-weight: 800;
+}
+
+.close {
+  margin-inline-start: auto;
+}

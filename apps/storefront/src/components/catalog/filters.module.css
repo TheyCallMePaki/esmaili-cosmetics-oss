@@ -1,0 +1,221 @@
+.form {
+  display: grid;
+  gap: var(--primitive-space-6);
+}
+
+.group {
+  display: grid;
+  gap: var(--primitive-space-1);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0 0 var(--primitive-space-4);
+  border: 0;
+  border-block-end: var(--component-hairline);
+}
+
+.legend {
+  margin: 0 0 var(--primitive-space-2);
+  padding: 0;
+  font-weight: 800;
+}
+
+.option {
+  min-block-size: 2.75rem;
+  display: flex;
+  align-items: center;
+  gap: var(--primitive-space-3);
+  cursor: pointer;
+}
+
+.option[hidden] {
+  display: none;
+}
+
+.option input {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+  flex: none;
+  accent-color: var(--semantic-action-primary);
+}
+
+.option input:focus-visible,
+.search:focus-visible,
+.priceInput:focus-within,
+.apply:focus-visible,
+.applyAll:focus-visible,
+.clear:focus-visible,
+.links a:focus-visible {
+  outline: 3px solid var(--semantic-focus);
+  outline-offset: 2px;
+}
+
+.search {
+  min-block-size: var(--component-control-height);
+  margin-block-end: var(--primitive-space-2);
+  padding-inline: var(--primitive-space-3);
+  border: var(--component-control-border);
+  border-radius: var(--primitive-radius-sm);
+  font-size: var(--primitive-font-base);
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  min-block-size: 2.75rem;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: var(--semantic-action-primary);
+}
+
+.priceRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--primitive-space-3);
+}
+
+.priceField {
+  display: grid;
+  gap: var(--primitive-space-1);
+  font-size: var(--primitive-font-sm);
+  color: var(--semantic-text-secondary);
+}
+
+.priceInput {
+  display: flex;
+  align-items: center;
+  gap: var(--primitive-space-2);
+  min-block-size: var(--component-control-height);
+  padding-inline: var(--primitive-space-3);
+  border: var(--component-control-border);
+  border-radius: var(--primitive-radius-sm);
+  background: var(--semantic-bg-surface);
+}
+
+.priceInput input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--primitive-font-base);
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.priceInput span {
+  color: var(--semantic-text-muted);
+  font-size: var(--primitive-font-xs);
+}
+
+.apply,
+.clear {
+  justify-self: start;
+  min-block-size: var(--component-control-height);
+  margin-block-start: var(--primitive-space-2);
+  padding-inline: var(--primitive-space-4);
+  border: 1px solid var(--semantic-action-primary);
+  border-radius: var(--primitive-radius-sm);
+  background: var(--semantic-bg-surface);
+  color: var(--semantic-action-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.applyAll {
+  min-block-size: var(--component-button-height);
+  padding-inline: var(--component-button-padding-inline);
+  border: 0;
+  border-radius: var(--component-button-radius);
+  background: var(--component-button-bg);
+  color: var(--component-button-fg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.clear {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  text-decoration: none;
+}
+
+.sheetTrigger {
+  font-weight: 700;
+}
+
+.sheetFooter {
+  position: sticky;
+  inset-block-end: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--primitive-space-3);
+  margin-inline: calc(-1 * var(--primitive-space-6));
+  padding: var(--primitive-space-4) var(--primitive-space-6);
+  background: var(--semantic-bg-surface);
+  border-block-start: var(--component-hairline);
+}
+
+@media (min-width: 64rem) {
+  .sheetTrigger {
+    display: none;
+  }
+}
+
+/* M3: availability is a switch, drawn on the native checkbox so it stays a real form control. */
+.switch {
+  min-block-size: 2.75rem;
+  display: flex;
+  align-items: center;
+  gap: var(--primitive-space-3);
+  cursor: pointer;
+}
+
+.switch input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  inline-size: 2.5rem;
+  block-size: 1.5rem;
+  margin: 0;
+  border: 1px solid var(--semantic-border-default);
+  border-radius: var(--primitive-radius-pill);
+  background: var(--semantic-bg-subtle);
+  cursor: pointer;
+}
+
+.switch input::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.125rem;
+  inset-inline-start: 0.125rem;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  border-radius: 50%;
+  background: var(--semantic-text-secondary);
+  transition: inset-inline-start var(--primitive-duration-fast) ease-out;
+}
+
+.switch input:checked {
+  border-color: var(--semantic-action-primary);
+  background: var(--semantic-action-primary);
+}
+
+.switch input:checked::after {
+  inset-inline-start: 1.125rem;
+  background: var(--primitive-white);
+}
+
+.switch input:focus-visible {
+  outline: 3px solid var(--semantic-focus);
+  outline-offset: 2px;
+}

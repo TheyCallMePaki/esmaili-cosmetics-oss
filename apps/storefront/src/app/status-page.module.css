@@ -1,0 +1,46 @@
+.page {
+  display: grid;
+  justify-items: start;
+  gap: var(--primitive-space-4);
+  padding-block: var(--semantic-space-section);
+}
+
+.page h1 {
+  margin: 0;
+  font-size: var(--primitive-font-xl);
+  line-height: var(--primitive-leading-tight);
+}
+
+.page p {
+  max-inline-size: 40rem;
+  margin: 0;
+  color: var(--semantic-text-secondary);
+}
+
+.search {
+  inline-size: min(100%, 32rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--primitive-space-3);
+}
+
+.link {
+  min-block-size: var(--component-button-height);
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--component-button-padding-inline);
+  border: var(--component-control-border);
+  border-radius: var(--component-button-radius);
+  color: var(--semantic-action-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--semantic-focus);
+  outline-offset: 3px;
+}

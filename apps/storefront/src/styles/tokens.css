@@ -1,0 +1,85 @@
+:root {
+  --primitive-ink-950: #12211e;
+  --primitive-ink-700: #344b46;
+  --primitive-ink-500: #657671;
+  --primitive-teal-800: #14584f;
+  --primitive-teal-700: #1d6a60;
+  --primitive-teal-100: #dcece8;
+  --primitive-mint-50: #f1f7f5;
+  --primitive-sand-100: #eee7db;
+  --primitive-canvas: #f8faf8;
+  --primitive-white: #ffffff;
+  --primitive-danger-700: #a53232;
+  --primitive-warning-700: #8a5a0a;
+  --primitive-success-700: #2e6b45;
+  --primitive-space-1: 0.25rem;
+  --primitive-space-2: 0.5rem;
+  --primitive-space-3: 0.75rem;
+  --primitive-space-4: 1rem;
+  --primitive-space-6: 1.5rem;
+  --primitive-space-8: 2rem;
+  --primitive-space-12: 3rem;
+  --primitive-space-16: 4rem;
+  --primitive-font-xs: 0.75rem;
+  --primitive-font-sm: 0.875rem;
+  --primitive-font-base: 1rem;
+  --primitive-font-lg: 1.125rem;
+  --primitive-font-xl: 1.5rem;
+  --primitive-font-2xl: clamp(2rem, 5vw, 4rem);
+  --primitive-leading-tight: 1.25;
+  --primitive-leading-body: 1.8;
+  --primitive-radius-sm: 0.375rem;
+  --primitive-radius-md: 0.75rem;
+  --primitive-radius-pill: 999px;
+  --primitive-shadow-sm: 0 1px 2px rgb(18 33 30 / 0.08);
+  --primitive-shadow-md: 0 14px 40px rgb(18 33 30 / 0.12);
+  --primitive-overlay: rgb(18 33 30 / 0.45);
+  --primitive-duration-fast: 140ms;
+  --primitive-duration-normal: 220ms;
+
+  --semantic-bg-page: var(--primitive-canvas);
+  --semantic-bg-surface: var(--primitive-white);
+  --semantic-bg-subtle: var(--primitive-mint-50);
+  --semantic-text-primary: var(--primitive-ink-950);
+  --semantic-text-secondary: var(--primitive-ink-700);
+  --semantic-text-muted: var(--primitive-ink-500);
+  --semantic-action-primary: var(--primitive-teal-800);
+  --semantic-action-primary-hover: var(--primitive-teal-700);
+  --semantic-action-soft: var(--primitive-teal-100);
+  --semantic-border-default: var(--primitive-sand-100);
+  --semantic-focus: var(--primitive-teal-700);
+  --semantic-danger: var(--primitive-danger-700);
+  --semantic-warning: var(--primitive-warning-700);
+  --semantic-success: var(--primitive-success-700);
+  --semantic-space-section: var(--primitive-space-16);
+  --semantic-space-component: var(--primitive-space-4);
+
+  --component-button-bg: var(--semantic-action-primary);
+  --component-button-bg-hover: var(--semantic-action-primary-hover);
+  --component-button-fg: var(--primitive-white);
+  --component-button-height: 2.75rem;
+  --component-button-padding-inline: var(--primitive-space-6);
+  --component-button-radius: var(--primitive-radius-sm);
+  --component-container-width: 75rem;
+  --component-container-gutter: clamp(1rem, 3vw, 2rem);
+  --component-header-height: 4.5rem;
+  --component-card-bg: var(--semantic-bg-surface);
+  --component-card-border: var(--semantic-border-default);
+  --component-card-radius: var(--primitive-radius-md);
+  --component-card-shadow: var(--primitive-shadow-sm);
+  --component-product-image-bg: var(--semantic-bg-subtle);
+  --component-product-row-image: 5.5rem;
+  --component-hairline: 1px solid var(--semantic-border-default);
+  --component-control-border: 1px solid var(--primitive-ink-500);
+  --component-control-height: 2.75rem;
+  --component-chip-bg-active: var(--semantic-action-soft);
+  --component-filter-column-width: 16rem;
+  --component-sticky-offset: calc(var(--component-header-height) + 1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --primitive-duration-fast: 0ms;
+    --primitive-duration-normal: 0ms;
+  }
+}

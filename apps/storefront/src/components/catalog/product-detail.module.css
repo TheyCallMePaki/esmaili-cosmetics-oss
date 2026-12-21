@@ -1,0 +1,516 @@
+/* Product detail (design map M10–M15). The page follows the listing's spacing. */
+.page {
+  display: grid;
+  gap: var(--primitive-space-8);
+  padding-block: var(--primitive-space-4) var(--primitive-space-12);
+}
+
+/* Phone: the product head (brand, name, size, price, stock) first, then the gallery,
+   the purchase part, and the texture strip, so price and stock stay inside the first
+   viewport (M15). Desktop: gallery and strip on the RTL start side, head and purchase
+   beside them; the flexible middle row absorbs a tall gallery without opening a gap
+   under the head. */
+.top {
+  display: grid;
+  grid-template-areas:
+    "head"
+    "media"
+    "buy"
+    "strip";
+  gap: var(--primitive-space-6);
+  align-items: start;
+}
+
+.media {
+  grid-area: media;
+  min-inline-size: 0;
+}
+
+.headArea {
+  grid-area: head;
+}
+
+.buyArea {
+  grid-area: buy;
+  align-self: start;
+}
+
+.stripArea {
+  grid-area: strip;
+  min-inline-size: 0;
+}
+
+/* Gallery: one stage, radios as thumbnails. The first slide shows by default and a
+   checked thumbnail swaps in its slide, without JavaScript. */
+.gallery {
+  display: grid;
+  gap: var(--primitive-space-3);
+}
+
+.stage {
+  display: grid;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: var(--component-card-radius);
+  background: var(--component-product-image-bg);
+}
+
+.slide {
+  grid-area: 1 / 1;
+  display: none;
+  place-items: center;
+  min-block-size: 0;
+  padding: var(--primitive-space-4);
+}
+
+.slide:first-child {
+  display: grid;
+}
+
+.gallery:has(.thumb:not(:first-child) input:checked) .slide:first-child {
+  display: none;
+}
+
+.gallery:has(.thumb:nth-child(2) input:checked) .slide:nth-child(2) {
+  display: grid;
+}
+
+.gallery:has(.thumb:nth-child(3) input:checked) .slide:nth-child(3) {
+  display: grid;
+}
+
+.gallery:has(.thumb:nth-child(4) input:checked) .slide:nth-child(4) {
+  display: grid;
+}
+
+.gallery:has(.thumb:nth-child(5) input:checked) .slide:nth-child(5) {
+  display: grid;
+}
+
+.gallery:has(.thumb:nth-child(6) input:checked) .slide:nth-child(6) {
+  display: grid;
+}
+
+.gallery:has(.thumb:nth-child(7) input:checked) .slide:nth-child(7) {
+  display: grid;
+}
+
+.gallery:has(.thumb:nth-child(8) input:checked) .slide:nth-child(8) {
+  display: grid;
+}
+
+.gallery:has(.thumb:nth-child(9) input:checked) .slide:nth-child(9) {
+  display: grid;
+}
+
+.gallery:has(.thumb:nth-child(10) input:checked) .slide:nth-child(10) {
+  display: grid;
+}
+
+.gallery:has(.thumb:nth-child(11) input:checked) .slide:nth-child(11) {
+  display: grid;
+}
+
+.gallery:has(.thumb:nth-child(12) input:checked) .slide:nth-child(12) {
+  display: grid;
+}
+
+.slide img {
+  max-block-size: 100%;
+}
+
+.thumbs {
+  display: flex;
+  gap: var(--primitive-space-2);
+  overflow-x: auto;
+  padding: 3px;
+  scrollbar-width: thin;
+}
+
+.thumb {
+  position: relative;
+  flex: none;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  display: grid;
+  place-items: center;
+  padding: var(--primitive-space-1);
+  border: var(--component-hairline);
+  border-radius: var(--primitive-radius-sm);
+  background: var(--component-product-image-bg);
+  cursor: pointer;
+}
+
+.thumb:has(input:checked) {
+  border-color: var(--semantic-action-primary);
+  box-shadow: inset 0 0 0 1px var(--semantic-action-primary);
+}
+
+.thumb:has(input:focus-visible) {
+  outline: 3px solid var(--semantic-focus);
+  outline-offset: 2px;
+}
+
+/* The radio stays in the accessibility tree and the tab order; the thumbnail is its face. */
+.thumbInput {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Texture and scale strip (M15). */
+.strip {
+  display: grid;
+  gap: var(--primitive-space-2);
+}
+
+.stripTitle {
+  margin: 0;
+  font-size: var(--primitive-font-sm);
+  font-weight: 700;
+  color: var(--semantic-text-secondary);
+}
+
+.stripList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--primitive-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stripFigure {
+  display: grid;
+  gap: var(--primitive-space-1);
+  margin: 0;
+  color: var(--semantic-text-secondary);
+  font-size: var(--primitive-font-xs);
+}
+
+.stripImage {
+  inline-size: 6rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--primitive-radius-sm);
+  background: var(--component-product-image-bg);
+}
+
+/* Buy box (M10). */
+.head,
+.buy {
+  display: grid;
+  gap: var(--primitive-space-2);
+  align-content: start;
+}
+
+.buyBrand {
+  margin: 0;
+  font-size: var(--primitive-font-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.buyBrand a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--semantic-text-secondary);
+  text-decoration: none;
+}
+
+.buyBrand a:hover {
+  color: var(--semantic-action-primary);
+}
+
+.buyBrand a:focus-visible,
+.purchaseLink:focus-visible {
+  outline: 3px solid var(--semantic-focus);
+  outline-offset: 2px;
+}
+
+.buyTitle {
+  margin: 0;
+  font-size: var(--primitive-font-xl);
+  line-height: var(--primitive-leading-tight);
+  text-wrap: balance;
+}
+
+.buySize {
+  margin: 0;
+  color: var(--semantic-text-secondary);
+}
+
+.buyPrice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--primitive-space-2) var(--primitive-space-4);
+  padding-block: var(--primitive-space-3);
+  border-block: var(--component-hairline);
+  font-size: var(--primitive-font-lg);
+}
+
+.buyPrice > p:first-child {
+  font-size: var(--primitive-font-xl);
+}
+
+/* Variant picker (M11): radios as labelled chips; a sold-out variant says so in words. */
+.picker {
+  margin-block-start: var(--primitive-space-2);
+}
+
+.pickerGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--primitive-space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pickerLegend {
+  margin-block-end: var(--primitive-space-2);
+  padding: 0;
+  font-weight: 700;
+}
+
+.pickerOption {
+  min-block-size: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--primitive-space-2);
+  padding-inline: var(--primitive-space-3);
+  border: var(--component-control-border);
+  border-radius: var(--primitive-radius-sm);
+  background: var(--semantic-bg-surface);
+  cursor: pointer;
+}
+
+.pickerOption input {
+  margin: 0;
+  accent-color: var(--semantic-action-primary);
+}
+
+.pickerOption:has(input:checked) {
+  border-color: var(--semantic-action-primary);
+  background: var(--semantic-action-soft);
+  font-weight: 700;
+}
+
+.pickerOption:has(input:focus-visible) {
+  outline: 3px solid var(--semantic-focus);
+  outline-offset: 2px;
+}
+
+.pickerOption[data-sold-out] {
+  border-style: dashed;
+  color: var(--semantic-text-muted);
+  cursor: not-allowed;
+}
+
+.pickerNote {
+  font-size: var(--primitive-font-sm);
+}
+
+.pickerSubmit {
+  margin-block-start: var(--primitive-space-2);
+  min-block-size: 2.75rem;
+  padding-inline: var(--primitive-space-4);
+  border: var(--component-control-border);
+  border-radius: var(--primitive-radius-sm);
+  background: var(--semantic-bg-surface);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Add to cart is a visible, honest boundary until Phase 3/4, never a fake cart. */
+.purchase {
+  display: grid;
+  gap: var(--primitive-space-2);
+  margin-block-start: var(--primitive-space-3);
+}
+
+.purchaseButton {
+  inline-size: 100%;
+}
+
+.purchaseNote {
+  margin: 0;
+  color: var(--semantic-text-secondary);
+  font-size: var(--primitive-font-sm);
+}
+
+.purchaseLink {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  color: var(--semantic-action-primary);
+  font-weight: 700;
+  text-underline-offset: 0.3em;
+}
+
+.fulfillment {
+  display: grid;
+  gap: var(--primitive-space-1);
+  margin: var(--primitive-space-3) 0 0;
+  padding: var(--primitive-space-3) 0 0;
+  border-block-start: var(--component-hairline);
+  list-style: none;
+  color: var(--semantic-text-secondary);
+  font-size: var(--primitive-font-sm);
+}
+
+/* Lower sections: facts, reviews, related. */
+.section {
+  display: grid;
+  gap: var(--primitive-space-4);
+  padding-block-start: var(--primitive-space-8);
+  border-block-start: var(--component-hairline);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--primitive-font-lg);
+}
+
+.sectionNote {
+  margin: 0;
+  color: var(--semantic-text-secondary);
+}
+
+.facts {
+  display: grid;
+  margin: 0;
+  max-inline-size: 44rem;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: minmax(7rem, 1fr) 2fr;
+  gap: var(--primitive-space-4);
+  padding-block: var(--primitive-space-3);
+  border-block-end: var(--component-hairline);
+}
+
+.fact dt {
+  color: var(--semantic-text-secondary);
+}
+
+.fact dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.factsSource {
+  margin: 0;
+  color: var(--semantic-text-muted);
+  font-size: var(--primitive-font-sm);
+}
+
+.reviews {
+  display: grid;
+  max-inline-size: 44rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviews > li + li {
+  border-block-start: var(--component-hairline);
+}
+
+.review {
+  display: grid;
+  gap: var(--primitive-space-2);
+  padding-block: var(--primitive-space-4);
+}
+
+.reviewMeta,
+.replyMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--primitive-space-1) var(--primitive-space-3);
+  margin: 0;
+  color: var(--semantic-text-secondary);
+  font-size: var(--primitive-font-sm);
+}
+
+.reviewName,
+.replyLabel {
+  color: var(--semantic-text-primary);
+  font-weight: 700;
+}
+
+.reviewText {
+  margin: 0;
+  line-height: var(--primitive-leading-body);
+}
+
+/* One indented store reply: a hairline and a quiet ground, no thick accent bar. */
+.reply {
+  display: grid;
+  gap: var(--primitive-space-1);
+  margin-inline-start: var(--primitive-space-6);
+  padding: var(--primitive-space-3) var(--primitive-space-4);
+  border: var(--component-hairline);
+  border-radius: var(--primitive-radius-sm);
+  background: var(--semantic-bg-subtle);
+}
+
+.related {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--primitive-space-6) var(--primitive-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.relatedSlot {
+  display: grid;
+  align-content: start;
+  gap: var(--primitive-space-2);
+}
+
+.relatedWhy {
+  margin: 0;
+  color: var(--semantic-text-secondary);
+  font-size: var(--primitive-font-xs);
+  font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+  .stage {
+    aspect-ratio: 1;
+  }
+
+  .thumb {
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+  }
+
+  .related {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-inline-size: 60rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .top {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "media head"
+      "media buy"
+      "strip buy";
+    column-gap: var(--primitive-space-12);
+  }
+}

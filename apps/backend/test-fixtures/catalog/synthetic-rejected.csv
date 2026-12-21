@@ -1,0 +1,4 @@
+sku,title,imported_value_toman,stock
+BAD SKU,"=HYPERLINK(""https://invalid.example"")",12.5,-1
+DUPLICATE-1,First duplicate,100000,2
+duplicate-1,Second duplicate,110000,3

@@ -1,0 +1,35 @@
+.button {
+  min-block-size: var(--component-button-height);
+  padding-inline: var(--component-button-padding-inline);
+  border: 1px solid transparent;
+  border-radius: var(--component-button-radius);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--primitive-duration-fast), color var(--primitive-duration-fast);
+}
+
+.primary {
+  background: var(--component-button-bg);
+  color: var(--component-button-fg);
+}
+
+.primary:hover {
+  background: var(--component-button-bg-hover);
+}
+
+.quiet {
+  background: transparent;
+  color: var(--semantic-action-primary);
+  border-color: var(--semantic-border-default);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--semantic-focus);
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}

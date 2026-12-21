@@ -1,0 +1,171 @@
+.utility {
+  padding: var(--primitive-space-2) var(--component-container-gutter);
+  background: var(--semantic-action-primary);
+  color: var(--primitive-white);
+  text-align: center;
+  font-size: var(--primitive-font-sm);
+}
+
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 30;
+  background: var(--semantic-bg-surface);
+  border-block-end: var(--component-hairline);
+}
+
+.headerRow {
+  min-block-size: var(--component-header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--primitive-space-4);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--primitive-space-2);
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brandGlyph {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  flex: none;
+  color: var(--semantic-action-primary);
+}
+
+.headerSearch {
+  display: none !important;
+  flex: 1;
+  max-inline-size: 32rem;
+}
+
+.navRow {
+  display: none;
+}
+
+.desktopNav {
+  display: none;
+  align-items: center;
+  gap: var(--primitive-space-4);
+}
+
+.desktopNav a,
+.actions a,
+.mobileLinks a {
+  min-block-size: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.desktopNav a:hover,
+.actions a:hover,
+.mobileLinks a:hover {
+  color: var(--semantic-action-primary);
+}
+
+.desktopNav a:focus-visible,
+.actions a:focus-visible,
+.mobileLinks a:focus-visible {
+  outline: 3px solid var(--semantic-focus);
+  outline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--primitive-space-3);
+  font-size: var(--primitive-font-sm);
+}
+
+.accountAction {
+  display: none !important;
+}
+
+.mobileLinks {
+  display: grid;
+  gap: var(--primitive-space-2);
+}
+
+.mobileLinks a {
+  border-block-end: 1px solid var(--semantic-border-default);
+}
+
+.footer {
+  margin-block-start: var(--semantic-space-section);
+  padding-block: var(--primitive-space-12);
+  background: var(--primitive-ink-950);
+  color: var(--primitive-white);
+}
+
+.footerGrid {
+  display: grid;
+  gap: var(--primitive-space-8);
+}
+
+.footerGrid nav {
+  display: grid;
+  align-content: start;
+  gap: var(--primitive-space-2);
+}
+
+.footerTitle {
+  margin-block: 0 var(--primitive-space-3);
+  font-size: var(--primitive-font-lg);
+}
+
+
+@media (max-width: 29.99rem) {
+  .headerRow,
+  .actions {
+    gap: var(--primitive-space-2);
+  }
+
+  .brandName {
+    display: none;
+  }
+
+  .actions {
+    font-size: var(--primitive-font-xs);
+  }
+}
+
+@media (min-width: 48rem) {
+  .headerSearch {
+    display: flex !important;
+  }
+
+  .searchLink {
+    display: none !important;
+  }
+
+  .footerGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 80rem) {
+  .navRow {
+    display: block;
+    border-block-start: var(--component-hairline);
+  }
+
+  .desktopNav {
+    display: flex;
+  }
+
+  /* Beats the Dialog primitive's trigger display regardless of stylesheet order. */
+  .mobileTrigger {
+    display: none !important;
+  }
+
+  .accountAction {
+    display: inline-flex !important;
+  }
+}

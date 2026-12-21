@@ -1,0 +1,22 @@
+{
+  "name": "esmaili-commerce",
+  "private": true,
+  "packageManager": "pnpm@11.19.0",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "dev:backend": "pnpm --dir apps/backend dev",
+    "dev:storefront": "pnpm --dir apps/storefront dev",
+    "lint": "pnpm --recursive --if-present lint",
+    "typecheck": "pnpm --recursive --if-present typecheck",
+    "test:contracts": "node --test tests/*.test.mjs",
+    "test:unit": "pnpm --recursive --if-present test:unit",
+    "test": "pnpm test:contracts && pnpm test:unit",
+    "test:e2e": "playwright test",
+    "build": "pnpm --recursive --if-present build",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.13.0",
+    "@playwright/test": "1.63.0"
+  }
+}
